@@ -53,7 +53,7 @@ function normalize(entry) {
         raw: r,
         store: r.store,
         date: r.date,
-        currency: 'BGN',
+        currency: 'EUR',
         total: number(r.total),
 
         items: r.items.map(i => {
@@ -247,13 +247,13 @@ function dashboard() {
         )
     );
 
-    const spent = monthly.get('BGN') || 0;
+    const spent = monthly.get('EUR') || 0;
 
     text(
         'budget-text',
         b > 0
             ? `${money(spent)} / ${money(b)}`
-            : 'Без лимит (BGN)'
+            : 'Без лимит (€)'
     );
 
     $('budget-bar').value = b > 0
